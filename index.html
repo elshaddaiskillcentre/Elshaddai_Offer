@@ -3109,6 +3109,13 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
         page_path: window.location.pathname,
         link_type: 'phone'
       });
+    } else if (href.indexOf('upi://pay') === 0) {
+      sendEvent('upi_payment_start', {
+        page_path: window.location.pathname,
+        product: '12th_cs_centum_app',
+        currency: 'INR',
+        value: 199
+      });
     }
   });
 
