@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://elshaddaiskillcentre.github.io/Elshaddai_Offer/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://elshaddaiskillcentre.github.io/Elshaddai_Offer/elshaddai-training-centre-thanjavur.jpg</image:loc>
       <image:title>Elshaddai Skill Centre training centre in Thanjavur</image:title>
@@ -88,6 +88,10 @@
     <loc>https://elshaddaiskillcentre.github.io/Elshaddai_Offer/courses/php-mysql.html</loc>
     <lastmod>2026-12-05</lastmod>
     </url>
+  <url>
+    <loc>https://elshaddaiskillcentre.github.io/Elshaddai_Offer/courses/college-semester-support.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
   <url>
     <loc>https://elshaddaiskillcentre.github.io/Elshaddai_Offer/resources/</loc>
     </url>
