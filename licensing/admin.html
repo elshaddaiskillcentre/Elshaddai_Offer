@@ -7,7 +7,7 @@
 <section class="card"><h2>Connection</h2>
 <label>Worker URL</label><input id="api" placeholder="https://elshaddai-license-api.your-subdomain.workers.dev">
 <label>Administrator API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your ADMIN_API_KEY (not stored)">
-<p class="muted">The key stays only in this browser tab and is not saved to local storage.</p><button id="health">Test server connection</button><div id="connection"></div></section>
+<p class="muted">The key stays only in this browser tab and is not saved to local storage.</p><button id="health">Test server connection</button><button id="init">Initialize database tables</button><div id="connection"></div><div id="setup"></div></section>
 <section class="card"><h2>Issue a licence – ₹199</h2>
 <label>Student email</label><input id="email" type="email" placeholder="student@example.com">
 <label>Verified UPI transaction reference / UTR</label><input id="ref" placeholder="Enter verified UTR">
@@ -25,6 +25,13 @@ async function call(path,method,body){
 }
 function show(id,msg,ok){el(id).className="status "+(ok?"ok":"err");el(id).textContent=msg}
 el("health").onclick=async()=>{try{const r=await fetch(api()+"/health");const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Health check failed");show("connection","Connected: "+d.service+" / "+d.database,true)}catch(e){show("connection",e.message,false)}};
+el("init").onclick=async()=>{
+ try{
+  if(!confirm("Create any missing licence tables? Existing records will not be deleted."))return;
+  const d=await call("/admin/setup","POST",{});
+  show("setup",d.message+"\\nTables: "+d.tables.join(", "),true);
+ }catch(e){show("setup",e.message,false)}
+};
 el("issue").onclick=async()=>{
  try{
   if(!confirm("Confirm that ₹199 has been received in your own UPI/bank account for this student?"))return;
