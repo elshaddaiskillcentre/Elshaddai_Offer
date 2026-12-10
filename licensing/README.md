@@ -37,3 +37,15 @@ Follow **[DEPLOYMENT.md](./DEPLOYMENT.md)**. In summary:
 - Do not request or collect a student's UPI PIN, OTP, or bank password.
 
 **Do not start selling until the Worker, D1 binding, schema, student activation and email-mismatch tests have all passed.**
+
+
+## Current deployment configuration
+
+- Cloudflare Worker: `elshaddai-license-api`
+- D1 database: `elshaddai_licences`
+- D1 binding: `DB`
+- D1 database ID is configured in `wrangler.toml`.
+- After deploying and setting the `ADMIN_API_KEY` Worker secret, use the admin page's **Initialize database tables** action. It calls the protected `POST /admin/setup` endpoint and creates missing tables without dropping records.
+- The student activation page still needs the final Worker HTTPS URL inserted in `computer-applications-centum/activate.html` after Cloudflare deploys the Worker.
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the complete deployment checklist.
