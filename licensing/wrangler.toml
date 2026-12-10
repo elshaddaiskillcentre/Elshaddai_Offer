@@ -6,4 +6,4 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "elshaddai_licences"
-database_id = "PASTE_THE_FULL_D1_DATABASE_ID_HERE"
+database_id = "b6736e24-ad9f-45bb-8ac3-b35db4498023"
