@@ -92,6 +92,54 @@ export default {
       if (path.indexOf("/admin/") === 0) {
         if (!adminOK(req,env)) return respond({ok:false,error:"Unauthorised."},401,origin);
 
+        if (req.method === "POST" && path === "/admin/setup") {
+          const statements = [
+            `CREATE TABLE IF NOT EXISTS payments (
+              id TEXT PRIMARY KEY,
+              student_email TEXT NOT NULL,
+              amount_inr INTEGER NOT NULL CHECK (amount_inr = 199),
+              payment_reference TEXT NOT NULL UNIQUE,
+              status TEXT NOT NULL CHECK (status IN ('verified','refunded','rejected')),
+              verified_at TEXT NOT NULL
+            )`,
+            `CREATE TABLE IF NOT EXISTS licenses (
+              id TEXT PRIMARY KEY,
+              code_hash TEXT NOT NULL UNIQUE,
+              email TEXT NOT NULL,
+              amount_inr INTEGER NOT NULL CHECK (amount_inr = 199),
+              payment_reference TEXT NOT NULL UNIQUE,
+              status TEXT NOT NULL DEFAULT 'issued' CHECK (status IN ('issued','active','revoked')),
+              created_at TEXT NOT NULL,
+              activated_at TEXT,
+              last_verified_at TEXT,
+              revoked_at TEXT,
+              FOREIGN KEY (payment_reference) REFERENCES payments(payment_reference)
+            )`,
+            "CREATE INDEX IF NOT EXISTS idx_licenses_email ON licenses(email)",
+            "CREATE INDEX IF NOT EXISTS idx_licenses_status ON licenses(status)",
+            `CREATE TABLE IF NOT EXISTS activation_events (
+              id TEXT PRIMARY KEY,
+              license_id TEXT NOT NULL,
+              email TEXT NOT NULL,
+              event_type TEXT NOT NULL,
+              created_at TEXT NOT NULL,
+              FOREIGN KEY (license_id) REFERENCES licenses(id)
+            )`,
+            "CREATE INDEX IF NOT EXISTS idx_activation_events_license ON activation_events(license_id)",
+            `CREATE TABLE IF NOT EXISTS admin_logs (
+              id TEXT PRIMARY KEY,
+              action TEXT NOT NULL,
+              license_id TEXT NOT NULL,
+              email TEXT NOT NULL,
+              created_at TEXT NOT NULL
+            )`
+          ];
+          for (const sql of statements) {
+            await env.DB.prepare(sql).run();
+          }
+          return respond({ok:true,message:"Required licence tables are ready. Existing records were not deleted.",tables:["payments","licenses","activation_events","admin_logs"]},200,origin);
+        }
+
         if (req.method === "POST" && path === "/admin/licenses") {
           let body;
           try { body = await getBody(req); } catch (e) { return respond({ok:false,error:"Invalid JSON request."},400,origin); }
