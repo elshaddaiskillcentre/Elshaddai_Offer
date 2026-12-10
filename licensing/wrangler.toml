@@ -1,0 +1,9 @@
+name = "elshaddai-license-api"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "elshaddai_licences"
+database_id = "PASTE_THE_FULL_D1_DATABASE_ID_HERE"
