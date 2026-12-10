@@ -1884,6 +1884,52 @@ footer{margin-top:0;}
   }
 }
 
+
+/* Nested Android Apps menu: desktop fly-out and mobile accordion */
+.modern-nav .dropdown-content .dropdown{position:relative;width:100%}
+.modern-nav .dropdown-content .dropdown > a{
+  width:100%;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.modern-nav .dropdown-content .dropdown-content{
+  top:0 !important;
+  left:calc(100% + 8px) !important;
+  min-width:245px !important;
+  z-index:1200;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(10px);
+}
+.modern-nav .dropdown-content .dropdown:hover > .dropdown-content,
+.modern-nav .dropdown-content .dropdown:focus-within > .dropdown-content{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+.modern-nav .dropdown-content .dropdown > a span{margin-left:auto}
+@media(max-width:900px){
+  .modern-nav .dropdown-content .dropdown-content{
+    position:static !important;
+    left:auto !important;
+    top:auto !important;
+    display:none !important;
+    width:100%;
+    min-width:100% !important;
+    margin:6px 0 4px !important;
+    padding:7px !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:none !important;
+    background:#eef6fc !important;
+    border:1px solid rgba(18,63,105,.10) !important;
+    box-shadow:none !important;
+  }
+  .modern-nav .dropdown-content .dropdown.open > .dropdown-content{
+    display:flex !important;
+  }
+  .modern-nav .dropdown-content .dropdown-content a{padding-left:24px !important}
+}
 </style>
 <style id="professional-alignment-fix">
 /* ===== PROFESSIONAL ALIGNMENT & CONTENT SYNC — FINAL OVERRIDES ===== */
@@ -2498,7 +2544,18 @@ font-weight:500;">
 <a href="#contact">📞 Contact</a>
 </div>
 </div>
-
+<div class="dropdown android-apps-dropdown" id="android-apps-menu">
+<a class="menu-link" href="#android-apps-menu" aria-haspopup="true" aria-expanded="false">📱 Android Apps <span>⌄</span></a>
+<div class="dropdown-content">
+  <div class="dropdown android-standard-dropdown">
+    <a class="menu-link" href="#android-apps-menu" aria-haspopup="true" aria-expanded="false">🎓 12th Standard App <span>›</span></a>
+    <div class="dropdown-content">
+      <a href="#android-app">💻 Computer Science</a>
+      <a href="computer-applications-centum/">📝 Computer Applications</a>
+    </div>
+  </div>
+</div>
+</div>
 
 <a class="menu-cta" href="#enquiry">🎯 Enroll Now</a>
 </div>
@@ -2922,7 +2979,11 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   if (nav && toggle) {
     const closeMenu = () => {
       nav.classList.remove('menu-open');
-      $$('.dropdown.open', nav).forEach(dropdown => dropdown.classList.remove('open'));
+      $('.dropdown.open', nav).forEach(dropdown => {
+        dropdown.classList.remove('open');
+        const trigger = dropdown.querySelector(':scope > a');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
       toggle.setAttribute('aria-expanded', 'false');
     };
 
@@ -2931,18 +2992,25 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    $$('.dropdown > a', nav).forEach(link => {
+    $('.dropdown > a', nav).forEach(link => {
       link.addEventListener('click', event => {
         if (window.innerWidth > 900) return;
 
         const parent = link.parentElement;
         const wasOpen = parent.classList.contains('open');
-        $$('.dropdown.open', nav).forEach(dropdown => dropdown.classList.remove('open'));
+        const siblings = [...parent.parentElement.children]
+          .filter(child => child !== parent && child.classList.contains('dropdown'));
 
-        if (!wasOpen) {
-          event.preventDefault();
-          parent.classList.add('open');
-        }
+        siblings.forEach(dropdown => {
+          dropdown.classList.remove('open');
+          const siblingTrigger = dropdown.querySelector(':scope > a');
+          if (siblingTrigger) siblingTrigger.setAttribute('aria-expanded', 'false');
+          dropdown.querySelectorAll('.dropdown.open').forEach(child => child.classList.remove('open'));
+        });
+
+        event.preventDefault();
+        parent.classList.toggle('open', !wasOpen);
+        link.setAttribute('aria-expanded', String(!wasOpen));
       });
     });
 
