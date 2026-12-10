@@ -2979,7 +2979,7 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   if (nav && toggle) {
     const closeMenu = () => {
       nav.classList.remove('menu-open');
-      $('.dropdown.open', nav).forEach(dropdown => {
+      $$('.dropdown.open', nav).forEach(dropdown => {
         dropdown.classList.remove('open');
         const trigger = dropdown.querySelector(':scope > a');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -2992,7 +2992,7 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    $('.dropdown > a', nav).forEach(link => {
+    $$('.dropdown > a', nav).forEach(link => {
       link.addEventListener('click', event => {
         if (window.innerWidth > 900) return;
 
