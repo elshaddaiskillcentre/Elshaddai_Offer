@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elshaddai Licence Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#10234b;font-family:Arial,sans-serif}.wrap{max-width:760px;margin:25px auto;padding:16px}.card{background:white;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #10234b12}h1{font-size:25px}.muted{color:#64748b;font-size:13px;line-height:1.5}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}button{border:0;border-radius:9px;padding:12px 16px;background:#10234b;color:white;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.danger{background:#b42318}.status{white-space:pre-wrap;padding:10px;border-radius:8px;margin-top:10px}.ok{background:#e7f7ec;color:#146c37}.err{background:#fff0ef;color:#a11}.license{padding:12px;border:1px solid #dbe3ef;border-radius:10px;margin:9px 0;overflow-wrap:anywhere}small{color:#64748b}
+</style></head><body><main class="wrap">
+<h1>Elshaddai Skill Centre – Licence Admin</h1><p class="muted">Private administrator utility. Use only after checking that ₹199 is credited in your UPI/bank account. Never share your admin key.</p>
+<section class="card"><h2>Connection</h2>
+<label>Worker URL</label><input id="api" placeholder="https://elshaddai-license-api.your-subdomain.workers.dev">
+<label>Administrator API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your ADMIN_API_KEY (not stored)">
+<p class="muted">The key stays only in this browser tab and is not saved to local storage.</p><button id="health">Test server connection</button><div id="connection"></div></section>
+<section class="card"><h2>Issue a licence – ₹199</h2>
+<label>Student email</label><input id="email" type="email" placeholder="student@example.com">
+<label>Verified UPI transaction reference / UTR</label><input id="ref" placeholder="Enter verified UTR">
+<button id="issue">Generate unique licence</button><div id="issued"></div>
+<p class="muted">The code is shown once. Copy it immediately and send it privately to the student. The same payment reference cannot be reused.</p></section>
+<section class="card"><h2>Licence records</h2><label>Filter by email (optional)</label><input id="filter" type="email" placeholder="student@example.com"><button id="list">Load records</button><div id="records"></div></section>
+<script>
+const el=id=>document.getElementById(id), api=()=>el("api").value.trim().replace(/\/$/,""), key=()=>el("key").value;
+async function call(path,method,body){
+ const options={method:method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+key()}};
+ if(body)options.body=JSON.stringify(body);
+ const response=await fetch(api()+path,options),data=await response.json();
+ if(!response.ok||!data.ok)throw new Error(data.error||"Request failed.");
+ return data;
+}
+function show(id,msg,ok){el(id).className="status "+(ok?"ok":"err");el(id).textContent=msg}
+el("health").onclick=async()=>{try{const r=await fetch(api()+"/health");const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Health check failed");show("connection","Connected: "+d.service+" / "+d.database,true)}catch(e){show("connection",e.message,false)}};
+el("issue").onclick=async()=>{
+ try{
+  if(!confirm("Confirm that ₹199 has been received in your own UPI/bank account for this student?"))return;
+  const d=await call("/admin/licenses","POST",{email:el("email").value.trim(),amount_inr:199,payment_reference:el("ref").value.trim()});
+  const msg="LICENCE CREATED\nEmail: "+d.email+"\nAmount: ₹"+d.amount_inr+"\nCode: "+d.license_code+"\n\nCopy and send this code securely. It cannot be retrieved again.";
+  show("issued",msg,true);
+ }catch(e){show("issued",e.message,false)}
+};
+el("list").onclick=async()=>{
+ try{
+  const email=encodeURIComponent(el("filter").value.trim());
+  const d=await call("/admin/licenses"+(email?"?email="+email:""),"GET");
+  const target=el("records");target.innerHTML="";
+  if(!d.licenses.length){target.textContent="No licence records found.";return}
+  d.licenses.forEach(item=>{
+   const box=document.createElement("div");box.className="license";
+   const text=document.createElement("div");
+   text.textContent=item.email+" · "+item.status+" · "+item.created_at+" · Ref: "+item.payment_reference;
+   box.appendChild(text);
+   if(item.status!=="revoked"){
+    const b=document.createElement("button");b.className="danger";b.textContent="Revoke";
+    b.onclick=async()=>{if(!confirm("Revoke this licence?"))return;try{await call("/admin/revoke","POST",{license_id:item.id});el("list").click()}catch(e){alert(e.message)}};
+    box.appendChild(b);
+   }
+   target.appendChild(box);
+  });
+ }catch(e){show("records",e.message,false)}
+};
+</script></main></body></html>
