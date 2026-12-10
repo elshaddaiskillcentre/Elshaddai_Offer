@@ -13,9 +13,9 @@ GitHub Pages hosts the public product/activation pages. Cloudflare Workers execu
 
 Open `licensing/wrangler.toml` and replace:
 
-`PASTE_THE_FULL_D1_DATABASE_ID_HERE`
+`b6736e24-ad9f-45bb-8ac3-b35db4498023` (already configured in `licensing/wrangler.toml`)
 
-with the complete database ID shown in Cloudflare Dashboard → Workers & Pages → D1 → elshaddai_licences → Overview.
+Confirm it matches the complete ID shown in Cloudflare Dashboard → Workers & Pages → D1 → `elshaddai_licences` → Overview.
 
 The database ID is an identifier, not an API secret. Do not share your Cloudflare API token or admin secret.
 
@@ -23,9 +23,7 @@ The database ID is an identifier, not an API secret. Do not share your Cloudflar
 
 Cloudflare Dashboard → Workers & Pages → D1 → elshaddai_licences → Console.
 
-Run `licensing/schema.sql` once. It creates `payments`, `licenses`, `activation_events`, and `admin_logs`.
-
-If you already ran a different schema, do not blindly run a conflicting schema. Check the Tables tab first; the current Worker expects the four tables above.
+After the Worker is deployed and the `ADMIN_API_KEY` secret is configured, open the administrator page and choose **Initialize database tables**. The protected `POST /admin/setup` endpoint creates missing tables and indexes without dropping existing records. Alternatively, execute `schema.sql` in the D1 Console. Do not drop existing tables.
 
 ## 3. Connect the GitHub repository to Cloudflare Workers Builds
 
