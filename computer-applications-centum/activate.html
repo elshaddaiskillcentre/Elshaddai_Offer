@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activate – Elshaddai Skill Centre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#10234b;font-family:Arial,sans-serif}.wrap{max-width:520px;margin:36px auto;padding:18px}.card{background:white;border-radius:22px;padding:26px;box-shadow:0 12px 35px #12264b14}.brand{text-align:center;color:#e60073;font-weight:800;letter-spacing:.3px}.price{font-size:30px;color:#16834a;font-weight:800;text-align:center;margin:18px}.muted{color:#64748b;font-size:14px;line-height:1.6}label{display:block;font-weight:700;margin:16px 0 7px}input{width:100%;padding:14px;border:1px solid #ccd6e6;border-radius:11px;font-size:16px}button{width:100%;border:0;border-radius:11px;padding:15px;background:linear-gradient(90deg,#10234b,#e60073);color:white;font-weight:800;font-size:16px;margin-top:18px}#result{margin-top:15px;padding:12px;border-radius:10px;white-space:pre-wrap}.ok{background:#e8f8ee;color:#126534}.bad{background:#fff0f0;color:#a01818}
+</style></head><body><main class="wrap"><section class="card">
+<div class="brand">ELSHADDAI SKILL CENTRE · THANJAVUR</div><h1 style="text-align:center;font-size:25px">12th Computer Applications<br>One Mark Centum</h1>
+<div class="price">₹199 <span style="font-size:14px;color:#64748b">one-time lifetime licence</span></div>
+<p class="muted">Enter the same email address and unique licence code provided by Elshaddai Skill Centre after payment verification. One licence code is assigned to one email address.</p>
+<label for="email">Student email address</label><input id="email" type="email" autocomplete="email" placeholder="student@example.com">
+<label for="code">Licence code</label><input id="code" autocomplete="off" placeholder="ELSH-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+<button id="activate">Activate lifetime access</button><div id="result" role="status" aria-live="polite"></div>
+<p class="muted" style="text-align:center;margin-top:20px">Help: WhatsApp +91 88702 11980<br>Powered by Elshaddai Skill Centre · Learn &amp; Grow</p>
+</section></main>
+<script>
+const API_BASE="REPLACE_WITH_YOUR_WORKER_URL";
+document.getElementById("activate").addEventListener("click",async()=>{
+ const out=document.getElementById("result"),btn=document.getElementById("activate");
+ const email=document.getElementById("email").value.trim(),license_code=document.getElementById("code").value.trim();
+ out.className="";out.textContent="";
+ if(!email||!license_code){out.className="bad";out.textContent="Enter both your email and licence code.";return}
+ if(API_BASE.indexOf("https://")!==0||API_BASE.indexOf("REPLACE_")>=0){out.className="bad";out.textContent="Activation is not configured yet. Please contact Elshaddai Skill Centre.";return}
+ btn.disabled=true;btn.textContent="Verifying...";
+ try{
+  const res=await fetch(API_BASE.replace(/\/$/,"")+"/activate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,license_code})});
+  const data=await res.json();
+  if(!res.ok||!data.ok)throw new Error(data.error||"Activation failed.");
+  out.className="ok";out.textContent="✓ "+data.message+"\nEmail: "+data.email+"\nAccess: Lifetime\nYou may now open the Android app.";
+ }catch(e){out.className="bad";out.textContent=e.message||"Could not connect. Please try again."}
+ finally{btn.disabled=false;btn.textContent="Activate lifetime access"}
+});
+</script></body></html>
