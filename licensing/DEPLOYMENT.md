@@ -56,9 +56,9 @@ After the first deployment:
 
 Never commit this value to GitHub, include it in the Android APK, or share it with students.
 
-## 5. Run the D1 schema
+## 5. Initialize and test D1
 
-In the D1 Console, execute all statements in `schema.sql`. If the tables are already present, inspect them first. Do not drop existing tables because that would delete licence records.
+Open the admin page, enter the Worker URL and `ADMIN_API_KEY`, then choose **Initialize database tables**. The endpoint creates missing tables and indexes idempotently. It does not delete existing records. The schema is also available in `schema.sql` for manual D1 Console setup.
 
 ## 6. Update the activation page API URL
 
