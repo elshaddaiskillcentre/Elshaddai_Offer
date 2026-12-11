@@ -3562,6 +3562,152 @@ a,button{ -webkit-tap-highlight-color:transparent }
   .hero > .hero-gallery > .hero-photo{height:270px !important;min-height:270px !important}
 }
 
+
+/* SOCIAL DOCK + COURSE ENQUIRY VISIBILITY FIX */
+.social-dock{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:1200;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+}
+.social-dock .whatsapp,
+.social-dock .instagram,
+.social-dock .youtube,
+.social-dock .youtube2{
+  position:static !important;
+  display:flex !important;
+  flex:0 0 46px;
+  width:46px !important;
+  height:46px !important;
+  min-width:46px;
+  min-height:46px;
+  margin:0 !important;
+  padding:0 !important;
+  align-items:center;
+  justify-content:center;
+  border:2px solid rgba(255,255,255,.94) !important;
+  border-radius:15px !important;
+  color:#fff !important;
+  font-size:21px !important;
+  line-height:1 !important;
+  text-decoration:none !important;
+  box-shadow:0 7px 20px rgba(13,35,65,.20) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.social-dock .whatsapp{background:#20b965 !important}
+.social-dock .instagram{background:linear-gradient(145deg,#833ab4,#fd1d1d,#fcb045) !important}
+.social-dock .youtube,.social-dock .youtube2{background:#e62117 !important}
+.social-dock .youtube2{background:#172f55 !important}
+.social-dock a:hover{
+  transform:translateY(-2px) scale(1.04) !important;
+  box-shadow:0 10px 24px rgba(13,35,65,.27) !important;
+}
+.demo-btn{
+  position:fixed !important;
+  left:16px !important;
+  right:auto !important;
+  bottom:17px !important;
+  z-index:1201 !important;
+  display:inline-flex !important;
+  width:auto !important;
+  min-width:174px;
+  max-width:calc(100vw - 32px);
+  min-height:48px;
+  padding:11px 17px !important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid rgba(255,255,255,.20) !important;
+  border-radius:999px !important;
+  background:linear-gradient(110deg,#102a50,#2563eb) !important;
+  color:#fff !important;
+  font-size:13px !important;
+  font-weight:850 !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  text-decoration:none !important;
+  box-shadow:0 9px 25px rgba(16,42,80,.24) !important;
+}
+.demo-btn span{display:inline !important;white-space:nowrap !important}
+.conversion-section h2{
+  display:block !important;
+  width:100%;
+  margin:0 0 12px !important;
+  color:#102a50 !important;
+  background:none !important;
+  background-image:none !important;
+  -webkit-background-clip:initial !important;
+  background-clip:initial !important;
+  -webkit-text-fill-color:#102a50 !important;
+  text-align:center !important;
+  font-size:clamp(1.7rem,3.3vw,2.35rem) !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+  letter-spacing:-.035em !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+.conversion-section h2::after{
+  content:"";
+  display:block !important;
+  width:54px;height:4px;
+  margin:13px auto 0;
+  border-radius:99px;
+  background:linear-gradient(90deg,#2563eb,#e83e8c);
+}
+.enquiry-intro{
+  max-width:690px;
+  margin:0 auto 22px !important;
+  color:#64748b !important;
+  text-align:center;
+  font-size:14px;
+  line-height:1.7;
+}
+@media(max-width:620px){
+  .social-dock{right:10px;bottom:70px;gap:7px}
+  .social-dock .whatsapp,
+  .social-dock .instagram,
+  .social-dock .youtube,
+  .social-dock .youtube2{
+    flex-basis:40px;
+    width:40px !important;
+    height:40px !important;
+    min-width:40px;
+    min-height:40px;
+    border-radius:13px !important;
+    font-size:18px !important;
+  }
+  .demo-btn{
+    left:10px !important;
+    bottom:12px !important;
+    min-width:0;
+    min-height:43px;
+    padding:10px 13px !important;
+    font-size:11px !important;
+  }
+}
+@media(max-width:350px){
+  .social-dock{right:8px;bottom:68px;gap:6px}
+  .social-dock .whatsapp,
+  .social-dock .instagram,
+  .social-dock .youtube,
+  .social-dock .youtube2{
+    flex-basis:36px;
+    width:36px !important;
+    height:36px !important;
+    min-width:36px;
+    min-height:36px;
+  }
+  .demo-btn{left:8px !important;bottom:10px !important;padding:9px 10px !important}
+}
+
 </style>
 </head>
 <body id="top">
@@ -3689,11 +3835,13 @@ font-weight:500;">
 <!-- ================= TESTIMONIALS ================= -->
 <!-- ================= ENQUIRY ================= -->
 <!-- CONTACT -->
-<a class="whatsapp" href="https://wa.me/918870211980" rel="noopener noreferrer" target="_blank">💬</a>
-<a class="demo-btn" href="#enquiry">🎯 Course Enquiry</a>
-<a class="instagram" href="https://www.instagram.com/elsh.addaiskillcentre/?hl=en" rel="noopener noreferrer" target="_blank">📷</a>
-<a class="youtube" href="https://www.youtube.com/@elshaddaiskillcentre" rel="noopener noreferrer" target="_blank">▶</a>
-<a class="youtube2" href="https://www.youtube.com/@JasonPaulS" rel="noopener noreferrer" target="_blank">▶</a>
+<a class="demo-btn" href="#enquiry" aria-label="Go to course enquiry">🎯 <span>Course Enquiry</span></a>
+<div class="social-dock" aria-label="Social media links">
+  <a class="whatsapp" href="https://wa.me/918870211980" aria-label="WhatsApp Elshaddai Skill Centre" title="WhatsApp" rel="noopener noreferrer" target="_blank">💬</a>
+  <a class="instagram" href="https://www.instagram.com/elsh.addaiskillcentre/?hl=en" aria-label="Instagram Elshaddai Skill Centre" title="Instagram" rel="noopener noreferrer" target="_blank">📷</a>
+  <a class="youtube" href="https://www.youtube.com/@elshaddaiskillcentre" aria-label="YouTube Elshaddai Skill Centre" title="YouTube — Elshaddai Skill Centre" rel="noopener noreferrer" target="_blank">▶</a>
+  <a class="youtube2" href="https://www.youtube.com/@JasonPaulS" aria-label="YouTube Jason Paul S" title="YouTube — Jason Paul S" rel="noopener noreferrer" target="_blank">▶</a>
+</div>
 <section class="priority-section" id="stats">
 <div class="trust-container">
 <div class="trust-box"><h2>CBSE</h2><p>School tuition support</p></div>
@@ -3837,7 +3985,8 @@ We do not reproduce or edit customer reviews here. Please leave honest feedback 
 </div>
 </div>
 </section><section class="conversion-section" id="enquiry">
-<h2>ENQUIRY FORM</h2>
+<h2>COURSE ENQUIRY</h2>
+<p class="enquiry-intro">Tell us which course or service you are interested in. We will help you with the details and available sessions.</p>
 <form>
 <input id="name" placeholder="Name" required="" type="text"/>
 <input id="phone" placeholder="Phone" required="" type="tel"/>
