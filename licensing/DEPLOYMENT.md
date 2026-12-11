@@ -58,13 +58,9 @@ Never commit this value to GitHub, include it in the Android APK, or share it wi
 
 Open the admin page, enter the Worker URL and `ADMIN_API_KEY`, then choose **Initialize database tables**. The endpoint creates missing tables and indexes idempotently. It does not delete existing records. The schema is also available in `schema.sql` for manual D1 Console setup.
 
-## 6. Update the activation page API URL
+## 6. Public app pages currently removed
 
-After deployment, copy the Worker's `workers.dev` URL. In `computer-applications-centum/activate.html`, replace `REPLACE_WITH_YOUR_WORKER_URL` with the full HTTPS Worker URL, for example:
-
-`https://elshaddai-license-api.YOUR-SUBDOMAIN.workers.dev`
-
-Commit the change. The student page will then call `/activate`.
+The public Android Apps menu, Computer Science app-purchase section, and Computer Applications product/activation pages have been removed at the owner's request. Do not issue student licences or treat this system as publicly available unless the product pages are intentionally restored and reviewed.
 
 ## 7. Update the admin page
 
@@ -82,11 +78,10 @@ Enter the Worker URL and the ADMIN_API_KEY secret for the current browser sessio
 - Revoke a test licence and confirm it is rejected.
 - Confirm a code is not displayed again in the admin list because only its hash is stored.
 
-## Current URLs
+## Preserved administrator utility
 
-- Product page: `https://elshaddaiskillcentre.github.io/Elshaddai_Offer/computer-applications-centum/`
-- Student activation: `https://elshaddaiskillcentre.github.io/Elshaddai_Offer/computer-applications-centum/activate.html`
-- Admin page: `https://elshaddaiskillcentre.github.io/Elshaddai_Offer/licensing/admin.html`
+- Administrator page source (retained, not linked from public navigation): `https://elshaddaiskillcentre.github.io/Elshaddai_Offer/licensing/admin.html`
+- Public Android app product and activation pages are currently removed.
 
 ## Security and operational notes
 
