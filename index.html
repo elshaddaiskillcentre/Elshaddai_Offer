@@ -265,7 +265,7 @@
   ]
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
 <style>
 *{
 margin:0;
@@ -3156,6 +3156,206 @@ section h2:after{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto !important;transition:none !important;animation:none !important}
 }
+
+/* =========================================================
+   FINAL PRESENTATION POLISH — clear, consistent and visible
+   ========================================================= */
+:root{
+  --esc-shadow-soft:0 10px 30px rgba(16,42,80,.065);
+}
+body{
+  background:#f5f8fc;
+  color:#182a42;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+.site-brand-header{
+  min-height:96px;
+  width:100%;
+  padding:12px max(18px,calc((100% - 1240px)/2));
+  justify-content:space-between;
+  gap:22px;
+}
+.site-brand-lockup{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  color:var(--esc-navy);
+  text-decoration:none;
+}
+.site-brand-lockup .logo{
+  flex:0 0 auto;
+  width:72px;
+  height:72px;
+  max-height:72px;
+  object-fit:contain;
+  border-radius:16px;
+}
+.site-brand-copy{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.site-brand-copy strong{
+  color:var(--esc-navy);
+  font-size:clamp(17px,2vw,22px);
+  font-weight:900;
+  letter-spacing:-.035em;
+}
+.site-brand-copy small{
+  margin-top:4px;
+  color:#62748b;
+  font-size:11px;
+  font-weight:650;
+  letter-spacing:.02em;
+}
+.site-header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.site-header-actions a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:9px 14px;
+  border:1px solid #dce5f0;
+  border-radius:12px;
+  color:var(--esc-navy);
+  background:#fff;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.site-header-actions .site-header-whatsapp{
+  border-color:var(--esc-green);
+  background:var(--esc-green);
+  color:#fff;
+}
+.announcement-strip{
+  padding:10px 16px !important;
+  font-size:12px;
+  line-height:1.65;
+}
+.announcement-strip span{font-size:11px;font-weight:600 !important}
+#availability.availability-strip{
+  min-height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:750;
+}
+.modern-nav{
+  top:8px;
+  margin-top:9px !important;
+  margin-bottom:18px !important;
+  border-radius:16px !important;
+}
+.brand-mini{flex:0 0 auto}
+.menu-panel{gap:7px}
+.menu-link,.dropdown > a{font-size:13px}
+.hero{
+  min-height:440px;
+  align-items:center;
+  padding:clamp(30px,4.4vw,54px);
+  box-shadow:0 20px 52px rgba(16,42,80,.14);
+}
+.hero h1{max-width:700px;font-size:clamp(2.2rem,4.4vw,3.7rem) !important}
+.hero-gallery{max-width:100%}
+.hero-photo img{height:clamp(220px,25vw,330px) !important}
+.hero-photo-secondary img{height:clamp(180px,21vw,275px) !important}
+.hero-actions .enroll-btn{background:rgba(255,255,255,.12) !important}
+.quick-contact-links{margin:8px auto 18px !important}
+.quick-contact-links > div{margin:0 !important}
+section{
+  padding-top:clamp(38px,4.5vw,58px);
+  padding-bottom:clamp(38px,4.5vw,58px);
+}
+section h2{margin-bottom:22px}
+.priority-section,.social-proof-section,.professional-grid,.college-conversion-section,.community-section,.conversion-section,.final-section,.esc-course-section{
+  box-shadow:var(--esc-shadow-soft);
+}
+.trust-container{align-items:stretch}
+.trust-box{height:100%;margin:0 !important}
+.esc-course-grid{align-items:stretch}
+.esc-course-card{height:100%}
+.professional-grid{align-items:stretch}
+.professional-grid .card{height:100%;margin:0 !important}
+.conversion-section form{max-width:900px;margin:0 auto}
+.final-section .card{margin:0 0 16px !important}
+.final-section iframe{display:block;max-width:100%}
+.site-footer{
+  width:min(1240px,calc(100% - 32px));
+  margin:22px auto 0;
+  padding:34px 24px;
+  border-radius:24px 24px 0 0;
+  line-height:1.75;
+}
+.site-footer h3{margin:0 0 8px;font-size:22px;letter-spacing:-.025em}
+.site-footer p{max-width:900px;margin:7px auto;font-size:12px}
+.whatsapp{
+  right:18px;bottom:18px;
+  width:54px;height:54px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50% !important;
+}
+.demo-btn{
+  left:18px;bottom:19px;
+  padding:12px 16px !important;
+  border-radius:999px !important;
+}
+/* Social channels remain visible in the Subscription Support section;
+   keeping only two floating actions avoids covering page content. */
+.instagram,.youtube,.youtube2{display:none !important}
+.reveal-on-scroll,.reveal-on-scroll.is-visible{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  animation:none !important;
+  transition:none !important;
+  will-change:auto !important;
+}
+#loader{pointer-events:none}
+:target{scroll-margin-top:105px}
+a,button{ -webkit-tap-highlight-color:transparent }
+@media(max-width:900px){
+  .site-brand-header{min-height:82px;padding:10px 16px;gap:12px}
+  .site-brand-lockup{gap:10px}
+  .site-brand-lockup .logo{width:58px;height:58px;max-height:58px}
+  .site-brand-copy small{max-width:290px;font-size:10px}
+  .site-header-actions{gap:6px}
+  .site-header-actions a{min-height:38px;padding:8px 10px;font-size:11px}
+  .modern-nav{justify-content:space-between}
+}
+@media(max-width:620px){
+  .site-brand-header{min-height:74px;padding:9px 12px}
+  .site-brand-lockup .logo{width:48px;height:48px;max-height:48px}
+  .site-brand-copy strong{font-size:15px}
+  .site-brand-copy small{font-size:9px;max-width:190px}
+  .site-header-actions .site-header-phone{display:none}
+  .site-header-actions .site-header-whatsapp{min-height:36px;padding:7px 10px;font-size:10px}
+  .announcement-strip{font-size:11px;padding:8px 10px !important}
+  .announcement-strip span{font-size:10px}
+  #availability.availability-strip{width:calc(100% - 20px);max-width:none;font-size:10px;padding:7px 10px !important}
+  .modern-nav{margin:8px auto 14px !important}
+  .hero{min-height:0;padding:24px 17px;gap:20px}
+  .hero h1{font-size:clamp(1.9rem,8.4vw,2.5rem) !important}
+  .hero-intro{font-size:14px !important}
+  .hero-schedule,.hero-location{font-size:11px !important}
+  .hero-gallery{grid-template-columns:1fr 1fr}
+  .hero-photo-primary,.hero-photo-secondary{transform:none}
+  .hero-photo img,.hero-photo-secondary img{height:160px !important}
+  .hero-photo figcaption{left:6px;right:6px;bottom:6px;font-size:9px;padding:5px}
+  .quick-contact-links{gap:7px}
+  .quick-contact-links > a{flex:1 1 130px}
+  section,.esc-course-section,.priority-section,.social-proof-section,.professional-grid,.college-conversion-section,.community-section,.conversion-section,.final-section{
+    padding:30px 14px !important;
+  }
+  .site-footer{width:calc(100% - 20px);padding:27px 16px}
+  .whatsapp{right:12px;bottom:12px;width:48px;height:48px}
+  .demo-btn{left:12px !important;bottom:14px !important;padding:10px 13px !important}
+}
+@media(max-width:390px){
+  .site-brand-copy small{max-width:150px}
+  .hero-gallery{grid-template-columns:1fr}
+  .hero-photo img,.hero-photo-secondary img{height:190px !important}
+}
+
 </style>
 </head>
 <body id="top">
@@ -3166,7 +3366,17 @@ section h2:after{
 <h2>Elshaddai Skill Centre</h2>
 </div>
 <header class="site-brand-header">
-<img alt="Elshaddai Skill Centre Thanjavur Computer Training Institute" class="logo" decoding="async" fetchpriority="high" src="elshaddai-logo.webp"/>
+  <a class="site-brand-lockup" href="#top" aria-label="Elshaddai Skill Centre home">
+    <img alt="Elshaddai Skill Centre Thanjavur Computer Training Institute" class="logo" decoding="async" fetchpriority="high" src="elshaddai-logo.webp"/>
+    <span class="site-brand-copy">
+      <strong>Elshaddai Skill Centre</strong>
+      <small>Learn and Grow · Computer Training &amp; Skill Development · Thanjavur</small>
+    </span>
+  </a>
+  <div class="site-header-actions">
+    <a class="site-header-phone" href="tel:+918870211980">+91 88702 11980</a>
+    <a class="site-header-whatsapp" href="https://wa.me/918870211980" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
+  </div>
 </header>
 <div class="announcement-strip" style="background:#E53935;color:white;text-align:center;padding:10px;">
 Admissions and course enquiries open | Guided, hands-on learning<br/>
