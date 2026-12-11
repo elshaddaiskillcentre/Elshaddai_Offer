@@ -27,6 +27,67 @@ h2{color:#0a1f44;font-size:21px;margin:0 0 13px}.marks{display:grid;grid-templat
 form label{display:block;font-weight:700;font-size:13px;color:#0a1f44;margin:14px 0 6px}form input{width:100%;padding:13px;border-radius:10px;border:1px solid #cfd9e8;font-size:15px}
 footer{text-align:center;color:#64748b;font-size:13px;line-height:1.8;padding:25px 12px}
 @media(max-width:740px){.grid{grid-template-columns:1fr}.panel{padding:19px}.hero{padding:24px 20px}}
+
+/* Premium Elshaddai resource-page styling */
+:root{--resource-navy:#102a50;--resource-blue:#2563eb;--resource-pink:#e83e8c;--resource-muted:#64748b;--resource-line:#e4eaf2}
+body{
+ background:linear-gradient(180deg,#f5f8fc,#edf3fb 65%,#f7f9fd) !important;
+ color:#14243b !important;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important;
+ line-height:1.68;
+}
+.course-header{
+ position:sticky;
+ top:0;
+ background:rgba(255,255,255,.94) !important;
+ border-bottom:1px solid var(--resource-line);
+ box-shadow:0 8px 26px rgba(16,42,80,.055);
+ backdrop-filter:blur(16px);
+}
+.wrap{width:min(1120px,calc(100% - 32px));margin:28px auto 55px}
+.crumb{font-size:12px;font-weight:700}
+.hero{
+ padding:clamp(28px,5vw,52px) !important;
+ border-radius:28px !important;
+ background:
+  radial-gradient(circle at 90% 5%,rgba(103,165,255,.23),transparent 26%),
+  radial-gradient(circle at 5% 100%,rgba(232,62,140,.18),transparent 30%),
+  linear-gradient(130deg,#102a50,#174777) !important;
+ box-shadow:0 22px 55px rgba(16,42,80,.15) !important;
+}
+.eyebrow{color:#dceaff !important;letter-spacing:.13em}
+h1{font-size:clamp(2rem,4.5vw,3.45rem) !important;letter-spacing:-.04em}
+.hero p{color:#e2edff !important}
+.price{color:#fff !important}
+.price small{color:#dceaff !important}
+.grid{gap:16px}
+.panel{
+ border:1px solid var(--resource-line) !important;
+ border-radius:21px !important;
+ padding:clamp(19px,3vw,28px) !important;
+ box-shadow:0 9px 27px rgba(16,42,80,.05) !important;
+}
+h2{color:var(--resource-navy) !important;font-size:clamp(1.2rem,2.2vw,1.5rem) !important;letter-spacing:-.025em}
+.mark{border:1px solid #e3eaf4 !important;border-radius:14px !important;background:#f7faff !important}
+.mark strong{color:var(--resource-blue) !important}
+.qr{border:1px solid var(--resource-line) !important;background:#f7faff !important}
+.amount{color:var(--resource-pink) !important}
+.btn{
+ border-radius:12px !important;
+ background:linear-gradient(110deg,var(--resource-navy),var(--resource-blue)) !important;
+ box-shadow:0 9px 22px rgba(37,99,235,.17);
+}
+.note{border-left-color:#e7a32c !important;border-radius:12px !important}
+form input{min-height:48px;border-color:#d7e1ee !important;border-radius:12px !important}
+form input:focus{outline:none;border-color:#8bb3f4 !important;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+footer{
+ margin-top:32px;
+ border-radius:24px 24px 0 0;
+ background:linear-gradient(140deg,#102a50,#174777);
+ color:#fff !important;
+}
+footer a{color:#fff}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.panel{padding:19px}.hero{padding:25px 20px !important}}
 </style></head><body>
 <header class="course-header"><nav class="course-nav"><a class="course-brand" href="../index.html"><img src="../elshaddai-logo.webp" alt="Elshaddai Skill Centre logo"><span>Elshaddai Skill Centre<small>Learn &amp; Grow • Thanjavur</small></span></a><div class="course-nav-links"><a href="../index.html">Home</a><a href="index.html">Learning Guides</a><a href="../courses/">Courses</a></div></nav></header>
 <main class="wrap"><div class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Learning Guides</a> / 12th Computer Applications PDF</div>
