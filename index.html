@@ -1885,51 +1885,6 @@ footer{margin-top:0;}
 }
 
 
-/* Nested Android Apps menu: desktop fly-out and mobile accordion */
-.modern-nav .dropdown-content .dropdown{position:relative;width:100%}
-.modern-nav .dropdown-content .dropdown > a{
-  width:100%;
-  justify-content:space-between;
-  cursor:pointer;
-}
-.modern-nav .dropdown-content .dropdown-content{
-  top:0 !important;
-  left:calc(100% + 8px) !important;
-  min-width:245px !important;
-  z-index:1200;
-  opacity:0;
-  visibility:hidden;
-  transform:translateX(10px);
-}
-.modern-nav .dropdown-content .dropdown:hover > .dropdown-content,
-.modern-nav .dropdown-content .dropdown:focus-within > .dropdown-content{
-  opacity:1;
-  visibility:visible;
-  transform:translateX(0);
-}
-.modern-nav .dropdown-content .dropdown > a span{margin-left:auto}
-@media(max-width:900px){
-  .modern-nav .dropdown-content .dropdown-content{
-    position:static !important;
-    left:auto !important;
-    top:auto !important;
-    display:none !important;
-    width:100%;
-    min-width:100% !important;
-    margin:6px 0 4px !important;
-    padding:7px !important;
-    opacity:1 !important;
-    visibility:visible !important;
-    transform:none !important;
-    background:#eef6fc !important;
-    border:1px solid rgba(18,63,105,.10) !important;
-    box-shadow:none !important;
-  }
-  .modern-nav .dropdown-content .dropdown.open > .dropdown-content{
-    display:flex !important;
-  }
-  .modern-nav .dropdown-content .dropdown-content a{padding-left:24px !important}
-}
 </style>
 <style id="professional-alignment-fix">
 /* ===== PROFESSIONAL ALIGNMENT & CONTENT SYNC — FINAL OVERRIDES ===== */
@@ -2544,19 +2499,6 @@ font-weight:500;">
 <a href="#contact">📞 Contact</a>
 </div>
 </div>
-<div class="dropdown android-apps-dropdown" id="android-apps-menu">
-<a class="menu-link" href="#android-apps-menu" aria-haspopup="true" aria-expanded="false">📱 Android Apps <span>⌄</span></a>
-<div class="dropdown-content">
-  <div class="dropdown android-standard-dropdown">
-    <a class="menu-link" href="#android-apps-menu" aria-haspopup="true" aria-expanded="false">🎓 12th Standard App <span>›</span></a>
-    <div class="dropdown-content">
-      <a href="#android-app">💻 Computer Science</a>
-      <a href="computer-applications-centum/">📝 Computer Applications</a>
-    </div>
-  </div>
-</div>
-</div>
-
 <a class="menu-cta" href="#enquiry">🎯 Enroll Now</a>
 </div>
 </nav>
@@ -2817,141 +2759,7 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
 <div class="esc-course-heading"><div><p class="esc-eyebrow">SHARE LEARNING OPPORTUNITIES</p><h2>Know Someone Looking for a Course?</h2><p>Share Elshaddai Skill Centre’s course catalogue with a student, parent or friend who may find it useful.</p></div><a class="esc-view-all" href="https://wa.me/?text=Explore%20computer%20courses%2C%20kids%20learning%20and%20school%20tuition%20at%20Elshaddai%20Skill%20Centre%2C%20Thanjavur%3A%20https%3A%2F%2Felshaddaiskillcentre.github.io%2FElshaddai_Offer%2F" target="_blank" rel="noopener noreferrer">Share via WhatsApp ↗</a></div>
 </section>
 
-<!-- 12TH CS CENTUM UPI PURCHASE SECTION -->
-<section id="android-app" style="padding:55px 20px;background:#f0f7ff;">
-  <div style="max-width:850px;margin:auto;background:#fff;border-radius:24px;padding:28px;box-shadow:0 12px 35px rgba(10,31,68,.10);">
-    <p style="text-align:center;color:#ff1493;font-weight:700;letter-spacing:1px;">ANDROID APP • INSTANT PAYMENT REQUEST</p>
-    <h2 style="text-align:center;margin:12px 0;color:#0a1f44;">12th Computer Science – One-Mark Centum App</h2>
-    <p style="text-align:center;color:#475569;">Tamil Nadu State Board • Class XII • English Medium</p>
-    <h3 style="text-align:center;color:#0a1f44;margin:25px 0 12px;">📱 Explore the Android App</h3>
-    <p style="text-align:center;color:#64748b;margin-bottom:14px;">Seven original app screenshots — full portrait view. Tap any screenshot to open it at full size.</p>
-            <div class="centum-screenshot-gallery" aria-label="Seven original 12th Computer Science One-Mark Centum app screenshots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start;padding:10px 0 20px;">
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 1 full size">
-          <img src="assets/centum-app-screen-1.webp" alt="12th CS Centum app home screen with CENTUM 100 banner and practice options" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">App home screen</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-2.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 2 full size">
-          <img src="assets/centum-app-screen-2.webp" alt="Lower section of the app home screen showing untimed practice, wrong and skipped review, test history, UPI support and question bank PDF" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">More app features</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-3.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 3 full size">
-          <img src="assets/centum-app-screen-3.webp" alt="Chapter selection screen showing chapters 11 to 16" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">Chapter selection · 11–16</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-4.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 4 full size">
-          <img src="assets/centum-app-screen-4.webp" alt="Chapter selection screen showing chapters 7 to 13" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">Chapter selection · 7–13</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-5.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 5 full size">
-          <img src="assets/centum-app-screen-5.webp" alt="Chapter selection screen showing chapters 1 to 7" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">Chapter selection · 1–7</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-6.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 6 full size">
-          <img src="assets/centum-app-screen-6.webp" alt="Untimed practice question screen for Python and CSV Files" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">Untimed practice question</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-      <figure style="width:100%;max-width:520px;margin:0 auto;padding:12px;background:#f8fafc;border:1px solid #dbe5f1;border-radius:18px;text-align:center;box-shadow:0 8px 22px rgba(10,31,68,.08);">
-        <a href="assets/centum-app-screen-7.webp" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot 7 full size">
-          <img src="assets/centum-app-screen-7.webp" alt="Timed Function chapter test question screen with countdown and answer choices" loading="lazy" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:10px;background:#eaf3ff;">
-        </a>
-        <figcaption style="font-size:15px;font-weight:700;color:#0a1f44;padding-top:12px;">Timed test question</figcaption>
-        <p style="font-size:12px;color:#64748b;margin-top:5px;">Tap the screenshot to open it larger</p>
-      </figure>
-    </div>
 
-    <p style="text-align:center;font-size:38px;font-weight:800;color:#15803d;margin:18px 0;">₹199</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0;">
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">📚 <strong>Practice by Chapter</strong><p>Choose from 16 chapters.</p></div>
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">📝 <strong>Full Test</strong><p>Randomised questions, 30 seconds each.</p></div>
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">⏱️ <strong>Timed Practice</strong><p>Three attempts per question.</p></div>
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">🌱 <strong>Daily Challenge</strong><p>Daily 10-question challenge.</p></div>
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">📊 <strong>Performance</strong><p>Test history and chapter-wise accuracy.</p></div>
-      <div style="background:#f7faff;border-radius:14px;padding:16px;">🔁 <strong>Wrong & Skipped Review</strong><p>Retry questions from your latest test.</p></div>
-    </div>
-    <h3 style="color:#0a1f44;text-align:center;margin:25px 0 8px;">Step 1 – Pay ₹199 using UPI</h3>
-    <p style="text-align:center;">Scan this QR code using Google Pay, PhonePe or another UPI app.</p>
-    <div style="display:flex;justify-content:center;margin:18px auto;">
-      <img src="assets/centum-upi-qr.svg" alt="UPI payment QR code for 12th CS One-Mark Centum App" style="width:min(100%,300px);height:auto;border:8px solid #fff;border-radius:14px;box-shadow:0 4px 18px #0002;" onerror="this.style.display='none';document.getElementById('qrMissing').style.display='block';">
-    </div>
-    <p id="qrMissing" style="display:none;text-align:center;color:#b91c1c;">QR image not found. Please use the UPI ID below.</p>
-    <div style="background:#eff6ff;padding:15px;border-radius:12px;text-align:center;">
-      <div style="font-size:13px;color:#475569;">UPI ID</div>
-      <strong id="centumUpi" style="font-size:20px;overflow-wrap:anywhere;">8870211980@upi</strong>
-      <button type="button" id="copyCentumUpi" style="display:block;margin:12px auto 0;padding:11px 20px;border:0;border-radius:9px;background:#1d4ed8;color:white;font-weight:700;cursor:pointer;">COPY UPI ID</button>
-    </div>
-    <a href="upi://pay?pa=8870211980%40upi&amp;pn=Elshaddai%20Skill%20Centre&amp;am=199&amp;cu=INR&amp;tn=12th%20CS%20One-Mark%20Centum%20App" style="display:block;text-align:center;text-decoration:none;margin:16px 0;padding:15px;background:#15803d;color:white;border-radius:11px;font-weight:700;">PAY ₹199 USING UPI APP</a>
-    <p style="font-size:13px;color:#64748b;text-align:center;">Your UPI app will open where supported. Confirm the payee and amount before authorising payment.</p>
-    <hr style="border:0;border-top:1px solid #e2e8f0;margin:25px 0;">
-    <h3 style="color:#0a1f44;text-align:center;">Step 2 – Submit your payment details</h3>
-    <form id="centumPaymentForm" style="padding:0;background:white;box-shadow:none;">
-      <label for="centumCustomer" style="display:block;font-weight:600;">Customer name</label>
-      <input id="centumCustomer" required maxlength="100" autocomplete="name" placeholder="Enter your name" style="width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:9px;">
-      <label for="centumUtr" style="display:block;font-weight:600;">UPI transaction reference / UTR</label>
-      <input id="centumUtr" required maxlength="50" placeholder="Enter transaction ID / UTR" style="width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:9px;">
-      <label for="centumDate" style="display:block;font-weight:600;">Payment date</label>
-      <input id="centumDate" type="date" required style="width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:9px;">
-      <button type="submit" style="width:100%;padding:15px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">SHARE PAYMENT DETAILS ON WHATSAPP</button>
-    </form>
-    <div style="background:#fff7ed;border-left:4px solid #f97316;border-radius:8px;padding:14px;margin-top:16px;font-size:14px;line-height:1.6;">
-      <strong>Important:</strong> When WhatsApp opens, attach your payment screenshot manually and send the message. The APK will be shared only after we verify that ₹199 has been credited. A screenshot or UTR alone is not proof of successful credit.
-    </div>
-    <p style="text-align:center;margin-top:18px;color:#475569;">Need assistance? <a href="https://wa.me/918870211980" target="_blank" rel="noopener noreferrer" style="color:#15803d;font-weight:700;">WhatsApp +91 8870211980</a></p>
-    <p style="text-align:center;font-size:12px;color:#64748b;margin-top:12px;">Created by Jason Paul S • Powered by Elshaddai Skill Centre, Thanjavur</p>
-  </div>
-</section>
-<script>
-(() => {
-  const copyButton = document.getElementById('copyCentumUpi');
-  const paymentForm = document.getElementById('centumPaymentForm');
-  if (copyButton) copyButton.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('8870211980@upi');
-      copyButton.textContent = 'COPIED';
-    } catch (error) {
-      window.prompt('Copy this UPI ID:', '8870211980@upi');
-    }
-  });
-  if (paymentForm) paymentForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const name = document.getElementById('centumCustomer').value.trim();
-    const utr = document.getElementById('centumUtr').value.trim();
-    const date = document.getElementById('centumDate').value;
-    if (!name || !utr || !date) return;
-    const message = [
-      'Hello Elshaddai Skill Centre,',
-      '',
-      'I would like to purchase the 12th CS One-Mark Centum Android App.',
-      'Product Price: ₹199',
-      'Customer Name: ' + name,
-      'UPI Transaction ID / UTR: ' + utr,
-      'Payment Date: ' + date,
-      '',
-      'I will attach my payment screenshot here. Please verify the payment and share the APK.',
-      '',
-      'Thank you.'
-    ].join('\n');
-    window.open('https://wa.me/918870211980?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-  });
-})();
-</script>
 
 <footer class="site-footer" aria-label="Elshaddai Skill Centre contact details">
 <h3>Elshaddai Skill Centre</h3>
@@ -3178,13 +2986,7 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
         page_path: window.location.pathname,
         link_type: 'phone'
       });
-    } else if (href.indexOf('upi://pay') === 0) {
-      sendEvent('upi_payment_start', {
-        page_path: window.location.pathname,
-        product: '12th_cs_centum_app',
-        currency: 'INR',
-        value: 199
-      });
+    }
     }
   });
 
@@ -3192,17 +2994,10 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
     var form = event.target;
     if (!form || form.tagName !== 'FORM') return;
 
-    if (form.id === 'centumPaymentForm') {
-      sendEvent('centum_payment_proof_submit', {
-        page_path: window.location.pathname,
-        form_type: 'app_payment_proof'
-      });
-    } else {
-      sendEvent('lead_form_submit', {
-        page_path: window.location.pathname,
-        form_type: 'website_enquiry'
-      });
-    }
+    sendEvent('lead_form_submit', {
+      page_path: window.location.pathname,
+      form_type: 'website_enquiry'
+    });
   }, true);
 })();
 </script>
