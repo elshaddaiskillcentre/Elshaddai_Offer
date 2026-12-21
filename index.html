@@ -3823,13 +3823,17 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .pathway-card h3{margin:12px 0 8px;font-size:18px;line-height:1.3;color:#102a50}
 .pathway-card p{margin:0;color:#5b6880;font-size:13px;line-height:1.65}
 .pathway-link{margin-top:auto;padding-top:14px;color:#1755a2;font-size:12px;font-weight:800}
+.pathway-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.pathway-card-actions a{display:inline-flex;padding:8px 10px;border-radius:9px;background:#eef3fb;color:#1755a2;text-decoration:none;font-size:11px;font-weight:850}
+.pathway-card-actions a:hover{background:#e4ecf8}
 .pathway-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:20px;padding-top:17px;border-top:1px solid #e6ebf3;color:#5b6880;font-size:13px}
 .pathway-footer a{color:#1755a2;font-weight:800;text-decoration:none}
 .hero .hero-actions button{min-height:52px;padding:15px 25px;background:linear-gradient(105deg,#ff3d9a,#d61e78);font-weight:850;letter-spacing:.1px;box-shadow:0 12px 28px rgba(232,62,140,.28)}
 .hero .hero-actions button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(232,62,140,.34)}
 .demo-btn{background:linear-gradient(110deg,#d61e78,#102a50)!important;font-size:13px!important;font-weight:850!important}
 #learning-guides .esc-course-card:nth-child(n+4){display:none}
-#skill-dev .esc-course-card:nth-child(n+6){display:none}
+#kids-skills .esc-course-card:nth-child(n+4){display:none}
+#skill-dev .esc-course-card:nth-child(n+7){display:none}
 .secondary-services{max-width:1180px;margin:12px auto 0;border:1px solid #dfe7f2;border-radius:18px;background:#f8faff;overflow:hidden}
 .secondary-services>summary{padding:17px 20px;cursor:pointer;color:#17365f;font-weight:850;list-style:none}
 .secondary-services>summary::-webkit-details-marker{display:none}
@@ -3998,18 +4002,24 @@ Checking availability...
       <p>Phonics, calligraphy, maths basics, creative computing and beginner digital skills.</p>
       <span class="pathway-link">Explore kids programmes →</span>
     </a>
-    <a class="pathway-card" href="#adult-learning">
+    <div class="pathway-card">
       <span class="pathway-number">02 · SCHOOL</span>
       <h3>School Tuition</h3>
-      <p>Academic support for primary learners and Computer Science / Computer Applications for Classes 11–12.</p>
-      <span class="pathway-link">Explore school support →</span>
-    </a>
-    <a class="pathway-card" href="#college-students">
+      <p>Academic support from primary classes through higher secondary Computer Science.</p>
+      <div class="pathway-card-actions">
+        <a href="#kids-learning">Classes 1–5 tuition →</a>
+        <a href="#adult-learning">Classes 11–12 tuition →</a>
+      </div>
+    </div>
+    <div class="pathway-card">
       <span class="pathway-number">03 · COLLEGE</span>
       <h3>Semester &amp; Career Skills</h3>
       <p>Unit-wise C, C++, Python, HTML and MS Office learning, plus project and research guidance.</p>
-      <span class="pathway-link">Explore college pathways →</span>
-    </a>
+      <div class="pathway-card-actions">
+        <a href="#college-students">Explore college support →</a>
+        <a href="courses/college-semester-support.html">See semester course →</a>
+      </div>
+    </div>
     <a class="pathway-card" href="#skill-dev">
       <span class="pathway-number">04 · ADULTS</span>
       <h3>Professional Skills</h3>
@@ -4544,6 +4554,11 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   if (!('PerformanceObserver' in window)) return;
 
   var metrics = { LCP: null, CLS: 0, INP: 0 };
+  var interactions = Object.create(null);
+  var clsSessionValue = 0;
+  var clsSessionStart = -1;
+  var clsLastShift = 0;
+  var clsMaxValue = 0;
   var sent = Object.create(null);
 
   function rating(name, value) {
@@ -4579,7 +4594,16 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   try {
     var clsObserver = new PerformanceObserver(function (list) {
       list.getEntries().forEach(function (entry) {
-        if (!entry.hadRecentInput) metrics.CLS += entry.value;
+        if (entry.hadRecentInput) return;
+        var start = entry.startTime;
+        if (clsSessionStart < 0 || start - clsLastShift > 1000 || start - clsSessionStart > 5000) {
+          clsSessionStart = start;
+          clsSessionValue = 0;
+        }
+        clsSessionValue += entry.value;
+        clsLastShift = start;
+        clsMaxValue = Math.max(clsMaxValue, clsSessionValue);
+        metrics.CLS = clsMaxValue;
       });
     });
     clsObserver.observe({ type: 'layout-shift', buffered: true });
@@ -4588,7 +4612,9 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   try {
     var inpObserver = new PerformanceObserver(function (list) {
       list.getEntries().forEach(function (entry) {
-        if (entry.interactionId && entry.duration > metrics.INP) metrics.INP = entry.duration;
+        if (!entry.interactionId) return;
+        var key = String(entry.interactionId);
+        interactions[key] = Math.max(interactions[key] || 0, entry.duration);
       });
     });
     inpObserver.observe({ type: 'event', buffered: true, durationThreshold: 40 });
@@ -4597,6 +4623,13 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   function reportOnExit() {
     report('LCP', metrics.LCP);
     report('CLS', metrics.CLS);
+    var interactionDurations = Object.keys(interactions).map(function (key) {
+      return interactions[key];
+    }).sort(function (a, b) { return b - a; });
+    if (interactionDurations.length) {
+      var inpIndex = Math.min(Math.floor(interactionDurations.length / 50), interactionDurations.length - 1);
+      metrics.INP = interactionDurations[inpIndex];
+    }
     report('INP', metrics.INP);
   }
   document.addEventListener('visibilitychange', function () {
