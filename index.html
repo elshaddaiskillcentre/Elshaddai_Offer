@@ -3881,6 +3881,26 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .internship-home-banner p{margin:5px 0 0;color:#e5edff;font-size:13px;line-height:1.5}
 .internship-home-banner a{flex-shrink:0;background:#ff1493;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:800;font-size:13px}
 @media(max-width:700px){.internship-home-banner{margin:12px 14px 4px;padding:17px;display:block}.internship-home-banner a{display:block;text-align:center;margin-top:13px}}
+
+/* CRO: free demo booking, flexible slots, outcomes and secondary services */
+.flexible-slot-note{display:inline-block;margin:14px auto 0;padding:10px 16px;border:1px solid rgba(255,20,147,.25);border-radius:999px;background:#fff4fa;color:#0a1f44;font-size:13px;font-weight:750;text-align:center}
+.utility-services-section{padding:28px 20px 48px;background:#f6f8fc}
+.utility-services-section>.secondary-services{max-width:1180px;margin:0 auto;border-color:#d9e2ef}
+.utility-services-section .professional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px}
+.utility-services-section .professional-grid>h2{grid-column:1/-1;margin:8px 0}
+.utility-services-section .professional-grid .card{margin:0}
+.sample-testimonials{padding:58px 20px;background:linear-gradient(180deg,#fff,#f7f9ff)}
+.sample-testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1180px;margin:24px auto 0}
+.sample-testimonial-card{padding:24px;border:1px solid #e3e8f2;border-radius:20px;background:#fff;box-shadow:0 10px 28px rgba(10,31,68,.07)}
+.sample-testimonial-card h3{margin:14px 0 10px;color:#0a1f44;font-size:18px}
+.sample-testimonial-card p{color:#4d5b70;line-height:1.7;font-size:14px}
+.sample-testimonial-card strong,.sample-testimonial-card small{display:block;margin-top:14px;color:#0a1f44}
+.sample-testimonial-card small{color:#69778d;font-size:12px}
+.sample-label{display:inline-block;padding:6px 9px;border-radius:8px;background:#fff0f7;color:#a10d60;font-size:10px;font-weight:800;line-height:1.4}
+.esc-demo-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:11px 14px;border-radius:12px;background:linear-gradient(90deg,#0a1f44,#ff1493);color:#fff!important;text-decoration:none;font-size:12px;font-weight:800;line-height:1.4;text-align:center}
+.esc-demo-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,20,147,.2)}
+@media(max-width:760px){.sample-testimonial-grid,.utility-services-section .professional-grid{grid-template-columns:1fr}.sample-testimonials{padding:42px 14px}.flexible-slot-note{border-radius:14px;line-height:1.5}.utility-services-section{padding:22px 10px 34px}.utility-services-section .professional-grid{padding:12px}}
+
 </style>
 
 </head>
@@ -3905,11 +3925,12 @@ a,button{ -webkit-tap-highlight-color:transparent }
   </div>
 </header>
 <div class="announcement-strip" style="background:linear-gradient(90deg,#102a50,#1b5791);color:white;text-align:center;padding:10px;">
-Admissions and course enquiries are open | Find the right learning path with guided, hands-on support<br/>
+<strong>Admissions Open · Limited Batch Size: Max 5 Students per Batch for Personal Attention</strong><br/>
+Find the right learning path with guided, hands-on support<br/>
 <span style="color:#FFD54F; font-weight:500;">
 🕒 Morning: Monday–Saturday, 6:00 AM–8:00 AM<br/>
 Evening: Monday, Tuesday, Thursday &amp; Friday, 6:00 PM–9:00 PM<br/>
-Wednesday and Saturday: Morning sessions only | Sunday: Closed | Other visits by appointment
+Wednesday and Saturday: Morning sessions only | Sunday: Closed | Other visits by appointment<br/><strong>Flexible Daytime &amp; Custom 1-on-1 Slots Available on Request</strong>
 </span>
 </div>
 <div id="availability" class="availability-strip" style="
@@ -3974,12 +3995,9 @@ Checking availability...
     <span class="hero-eyebrow">COMPUTER COURSES &amp; TUITION · THANJAVUR, TAMIL NADU</span>
     <h1 id="typingText">Computer Courses &amp; Tuition in Thanjavur — Learn Skills That Move You Forward</h1>
     <p class="hero-intro">From school tuition to Python, C, C++, web designing and MS Office, build practical skills with guided learning at Elshaddai Skill Centre.</p>
-    <p class="hero-schedule">For school students, college learners and adults · Morning and evening sessions · Flexible appointments</p>
-    <div class="hero-actions">
-      <button type="button" onclick="location.href='#enquiry'">🎯 Start in 1 Minute</button>
-      <a class="enroll-btn" href="https://wa.me/918870211980?text=Hello%20Elshaddai%20Skill%20Centre%2C%20please%20share%20course%20details%20and%20available%20session%20timings." rel="noopener noreferrer" target="_blank">💬 WhatsApp Course Details</a>
-      <a class="enroll-btn" href="tel:+918870211980">📞 Call Now</a>
-    </div>
+    <p class="hero-schedule">For school students, college learners and adults · Morning 6:00 AM–8:00 AM · Evening 6:00 PM–9:00 PM</p>
+    <div class="hero-actions"><a class="enroll-btn demo-primary-cta" href="#enquiry">🎓 Book a Free 1-Hour Demo Class</a><a class="enroll-btn" href="tel:+918870211980">📞 Call Now</a></div>
+    <p class="flexible-slot-note">🕒 Flexible Daytime &amp; Custom 1-on-1 Slots Available on Request</p>
     <div class="one-minute-start" aria-label="Three simple steps to make a course enquiry">
       <span class="one-minute-kicker">A SIMPLE FIRST STEP</span>
       <strong>Start your learning journey in about 1 minute</strong>
@@ -4095,7 +4113,7 @@ font-weight:500;">
 </div>
 <div class="trust-box">
 <h3>📜 Course Completion Certificates</h3>
-<p>Ask us about completion certificate availability for your selected course. Certificate details are shared before enrolment.</p>
+<p><strong>Certificate eligibility is course-specific.</strong> Before you pay, ask us to confirm in writing whether your selected programme includes a Course Completion Certificate, along with its attendance and project requirements. We do not promise certificates for every course.</p>
 </div>
 <div class="trust-box">
 <h3>💡 Practical Learning</h3>
@@ -4121,32 +4139,7 @@ font-weight:500;">
 <article class="esc-course-card"><div class="esc-course-card-top"><span>Thanjavur Course Guide</span><span>Course selection</span></div><h3>How to Choose a Computer Course in Thanjavur</h3><p>Compare learning paths for children, school students, beginners, college learners and professionals.</p><a class="esc-course-link" href="resources/computer-course-selection-guide-thanjavur.html">Read the computer course selection guide <span aria-hidden="true">→</span></a></article>
 </div>
 </section>
-<section class="professional-grid" id="services">
-<h2>CUSTOMER SERVICE SUPPORT ZONE</h2>
-<div class="card"> <span class="badge">OFFERING</span><br/>🚀 SMART LAPTOP &amp; PC BUYING + SETUP SERVICE <br/><br/>
-💻 Smart Laptop &amp; PC Setup Service 🛒 Budget-Friendly Buying Support ⚙️ Software Installation &amp; OS Setup 🚀 Speed Boost &amp; Performance Tweaks 🛡️ Antivirus &amp; Security Setup ✅ Setup checks and performance review ⚡ Hassle-Free Service — Book Now!<br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
-<div class="card">
-<span class="badge">IT SUPPORT</span><br/>
-<h3>Computer, Laptop &amp; IT Support</h3>
-<p>Practical support for desktop and laptop systems, including clean-up and optimisation, computer cleaning, hardware upgrades, data backup and recovery assessment, hardware and software installation, new computer setup, Windows and application setup, problem diagnosis, repair and maintenance, and virus or malware checks.</p>
-<p>Service availability and estimates depend on the device condition and the work required. Contact us for an assessment.</p>
-<a class="enroll-btn" href="#enquiry">Enquire about IT Support</a>
-</div>
-<details class="secondary-services">
-  <summary>Explore 4 additional support services</summary>
-  <div class="secondary-services-grid">
-<div class="card"> <span class="badge">OFFERING</span><br/>🔥 EPF / UAN PROCESS ASSISTANCE <br/><br/>
-🔥 EPF / UAN Process Assistance ✅ PF Final Settlement (Form 19) ✅ PF Advance (Form 31) ✅ Pension Withdrawal (Form 10C) ✅ KYC Activation &amp; Corrections ✅ UAN Activation / Transfer ✅ Multiple Account Merging 📊 Processing time varies with EPFO verification and case details 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Assistance Fee</span><span class="fee-amount">₹300</span></span> per claim ⚡ Official EPFO decisions and processing timelines are controlled by EPFO <br/> <a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
-<div class="card"> <span class="badge">OFFERING</span><br/>💻 COLLEGE COMPUTER SCIENCE &amp; COMPUTER APPLICATIONS PROJECT MENTORING <br/><br/>      
-🧭 Mentoring for Computer Science and Computer Applications projects. Support may include topic planning, programming guidance, debugging, documentation and presentation preparation. Scope and availability depend on the project. Students should complete and understand their own assessed work. Service fee starts from <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Service Fee</span><span class="fee-amount">₹2000+</span></span> A scope-based estimate is confirmed before work begins. <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
-<div class="card"> <span class="badge">OFFERING</span><br/>🪪 AADHAAR UPDATE GUIDANCE <br/><br/>
-Guidance for Aadhaar name, address, date-of-birth, gender, mobile, email and PVC-card requests through official UIDAI channels. Updates and approvals are completed by UIDAI; processing times and official charges depend on the request type. 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Centre Assistance Fee</span><span class="fee-amount">₹199</span></span> (any applicable UIDAI fee is separate). <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
-<div class="card"> <span class="badge">OFFERING</span><br/>⚡ TANGEDCO EB BILL PAYMENT ASSISTANCE <br/><br/>
-Assistance with TANGEDCO electricity bill payment. Payment completion and receipt availability depend on TANGEDCO and bank transaction status. 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Centre Service Fee</span><span class="fee-amount">₹75</span></span> <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
-
-  </div>
-</details>
-</section><section class="social-proof-section" id="reviews" aria-labelledby="reviews-heading">
+<section class="social-proof-section" id="reviews" aria-labelledby="reviews-heading">
   <span id="testimonials"></span>
   <div class="premium-section-heading">
     <p class="pathway-eyebrow">REAL EXPERIENCES · HONEST FEEDBACK</p>
@@ -4243,7 +4236,12 @@ Assistance with TANGEDCO electricity bill payment. Payment completion and receip
 <textarea id="message" placeholder="Any question or preferred timing? (Optional)"></textarea>
 <button type="submit">Review &amp; Send Enquiry on WhatsApp</button>
 </form>
-</section><section class="faq-section" id="faq" aria-labelledby="faq-heading">
+</section><section class="sample-testimonials" id="student-outcomes" aria-labelledby="student-outcomes-heading"><div class="premium-section-heading"><p class="pathway-eyebrow">LEARNING JOURNEYS · ILLUSTRATIVE EXAMPLES</p><h2 id="student-outcomes-heading">What Students Can Work Towards</h2><p>These are sample scenarios for layout preview only—not real reviews or verified results. Replace them with feedback from actual learners, with their permission.</p></div><div class="sample-testimonial-grid">
+<article class="sample-testimonial-card"><span class="sample-label">Sample scenario · Replace with verified feedback</span><h3>12th Computer Science Student</h3><p>“Regular revision, programming practice and doubt-clearing sessions helped me understand difficult topics.”</p><strong>Student name to be added with permission</strong><small>Learning focus: board syllabus and exam preparation</small></article>
+<article class="sample-testimonial-card"><span class="sample-label">Sample scenario · Replace with verified feedback</span><h3>College Final-Year Student</h3><p>“Step-by-step guidance helped me plan my project, understand the code and prepare my explanation.”</p><strong>Student name to be added with permission</strong><small>Learning focus: project planning, coding and presentation</small></article>
+<article class="sample-testimonial-card"><span class="sample-label">Sample scenario · Replace with verified feedback</span><h3>Working Professional</h3><p>“Practical Excel and Python exercises helped me practise useful workplace tasks at a manageable pace.”</p><strong>Learner name to be added with permission</strong><small>Learning focus: Excel productivity and Python fundamentals</small></article>
+</div></section>
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
   <div class="premium-section-heading">
     <p class="pathway-eyebrow">BEFORE YOU ENROL</p>
     <h2 id="faq-heading">Frequently Asked Questions</h2>
@@ -4259,8 +4257,8 @@ Assistance with TANGEDCO electricity bill payment. Payment completion and receip
     <details class="faq-item"><summary>Do you provide tuition for primary school students in Thanjavur?</summary><p>Yes. All-subjects tuition is available for Classes 1–5 in CBSE and Tamil Nadu State Board, at ₹200 per 1-hour session.</p></details>
     <details class="faq-item"><summary>Do you provide computer courses for kids in Thanjavur?</summary><p>Yes, we offer phonics, maths basics, MS Paint, Canva design, and basic computer courses specially designed for school students.</p></details>
     <details class="faq-item"><summary>Do you provide tuition for 11th and 12th Computer Science in Thanjavur?</summary><p>Yes. We provide 11th and 12th Computer Science and Computer Applications tuition for Tamil Nadu State Board and CBSE students. Fees are ₹200 per 1-hour session.</p></details>
-    <details class="faq-item"><summary>Are courses available with flexible timings in Thanjavur?</summary><p>Elshaddai Skill Centre offers morning sessions from 6:00 AM to 8:00 AM on Monday, Tuesday, Wednesday, Thursday, Friday and Saturday. Saturday morning sessions are available from 6:00 AM to 8:00 AM only. Evening sessions are available from 6:00 PM to 9:00 PM on Monday, Tuesday, Thursday and Friday. Wednesday has a morning session only. Sunday is closed. Flexible sessions are available by appointment.</p></details>
-    <details class="faq-item"><summary>Do you provide certificates after course completion?</summary><p>Certificate availability depends on the selected course. Please confirm certificate details with the centre before enrolment.</p></details>
+    <details class="faq-item"><summary>Are courses available with flexible timings in Thanjavur?</summary><p>Regular morning sessions are 6:00 AM–8:00 AM and regular evening sessions are 6:00 PM–9:00 PM on the published days. Flexible Daytime &amp; Custom 1-on-1 Slots are also Available on Request. Contact us to confirm a suitable slot before visiting.</p></details>
+    <details class="faq-item"><summary>Which courses include a Course Completion Certificate?</summary><p>Certificate inclusion is course-specific and is not guaranteed for every programme. The current catalogue does not identify a verified certificate list for each course. Before paying, ask us to confirm in writing whether your selected course includes a certificate and what attendance, assessment or project requirements apply.</p></details>
   </div>
 </section><section class="final-section" id="contact">
 <h2>CONTACT DETAILS</h2>
@@ -4303,6 +4301,30 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
 </section>
 
 
+
+<section class="utility-services-section" id="services">
+<details class="secondary-services"><summary>Secondary Support: IT Services, e-Sevai &amp; Utility Assistance</summary><div class="professional-grid"><h2>ADDITIONAL IT &amp; UTILITY SERVICES</h2>
+<div class="card"> <span class="badge">OFFERING</span><br/>🚀 SMART LAPTOP &amp; PC BUYING + SETUP SERVICE <br/><br/>
+💻 Smart Laptop &amp; PC Setup Service 🛒 Budget-Friendly Buying Support ⚙️ Software Installation &amp; OS Setup 🚀 Speed Boost &amp; Performance Tweaks 🛡️ Antivirus &amp; Security Setup ✅ Setup checks and performance review ⚡ Hassle-Free Service — Book Now!<br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
+<div class="card">
+<span class="badge">IT SUPPORT</span><br/>
+<h3>Computer, Laptop &amp; IT Support</h3>
+<p>Practical support for desktop and laptop systems, including clean-up and optimisation, computer cleaning, hardware upgrades, data backup and recovery assessment, hardware and software installation, new computer setup, Windows and application setup, problem diagnosis, repair and maintenance, and virus or malware checks.</p>
+<p>Service availability and estimates depend on the device condition and the work required. Contact us for an assessment.</p>
+<a class="enroll-btn" href="#enquiry">Enquire about IT Support</a>
+</div>
+<div class="secondary-services-grid">
+<div class="card"> <span class="badge">OFFERING</span><br/>🔥 EPF / UAN PROCESS ASSISTANCE <br/><br/>
+🔥 EPF / UAN Process Assistance ✅ PF Final Settlement (Form 19) ✅ PF Advance (Form 31) ✅ Pension Withdrawal (Form 10C) ✅ KYC Activation &amp; Corrections ✅ UAN Activation / Transfer ✅ Multiple Account Merging 📊 Processing time varies with EPFO verification and case details 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Assistance Fee</span><span class="fee-amount">₹300</span></span> per claim ⚡ Official EPFO decisions and processing timelines are controlled by EPFO <br/> <a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
+<div class="card"> <span class="badge">OFFERING</span><br/>💻 COLLEGE COMPUTER SCIENCE &amp; COMPUTER APPLICATIONS PROJECT MENTORING <br/><br/>      
+🧭 Mentoring for Computer Science and Computer Applications projects. Support may include topic planning, programming guidance, debugging, documentation and presentation preparation. Scope and availability depend on the project. Students should complete and understand their own assessed work. Service fee starts from <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Service Fee</span><span class="fee-amount">₹2000+</span></span> A scope-based estimate is confirmed before work begins. <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
+<div class="card"> <span class="badge">OFFERING</span><br/>🪪 AADHAAR UPDATE GUIDANCE <br/><br/>
+Guidance for Aadhaar name, address, date-of-birth, gender, mobile, email and PVC-card requests through official UIDAI channels. Updates and approvals are completed by UIDAI; processing times and official charges depend on the request type. 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Centre Assistance Fee</span><span class="fee-amount">₹199</span></span> (any applicable UIDAI fee is separate). <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
+<div class="card"> <span class="badge">OFFERING</span><br/>⚡ TANGEDCO EB BILL PAYMENT ASSISTANCE <br/><br/>
+Assistance with TANGEDCO electricity bill payment. Payment completion and receipt availability depend on TANGEDCO and bank transaction status. 💰 <span class="service-fee-highlight"><span class="fee-icon">🛠️</span><span class="fee-label">Centre Service Fee</span><span class="fee-amount">₹75</span></span> <br/><a class="enroll-btn" href="#enquiry">Enquire this Service</a></div>
+
+  </div>
+</div></details></section>
 
 <footer class="site-footer" aria-label="Elshaddai Skill Centre contact details">
 <h3>Elshaddai Skill Centre</h3>
@@ -4444,11 +4466,11 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
     if (!name || !phone || !selectedCategory || !selectedCourse) return;
 
     const text = [
+      `Hi, I would like to book a Free 1-Hour Demo Class for ${selectedCourse}.`,
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Category: ${selectedCategory}`,
-      `Course: ${selectedCourse}`,
-      `Message: ${message}`
+      `Preferred timing / question: ${message || 'Please share available demo slots.'}`
     ].join('\n');
 
     if (typeof window.gtag === 'function') {
@@ -4652,5 +4674,10 @@ Extended Sessions: 1.5 Hours to 2 Hours (Based on Flexibility)<br/><br/>
   window.addEventListener('pagehide', reportOnExit);
 })();
 </script>
+
+<script id="course-demo-cta">
+(function(){'use strict';var cards=document.querySelectorAll('#kids-learning .esc-course-card,#kids-skills .esc-course-card,#adult-learning .esc-course-card,#skill-dev .esc-course-card');cards.forEach(function(card){if(card.querySelector('.esc-demo-cta'))return;var title=card.querySelector('h3');if(!title)return;var courseName=title.textContent.trim();var message='Hi, I would like to book a Free 1-Hour Demo Class for '+courseName+'.';var link=document.createElement('a');link.className='esc-demo-cta';link.href='https://wa.me/918870211980?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Book a Free 1-Hour Demo Class';link.setAttribute('aria-label','Book a Free 1-Hour Demo Class for '+courseName);card.appendChild(link);});})();
+</script>
+
 </body>
 </html>
